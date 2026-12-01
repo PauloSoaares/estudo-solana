@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 380" width="900" font-family="Segoe UI, system-ui, sans-serif">
+  <rect width="900" height="380" rx="12" fill="#161b22" stroke="#30363d"/>
+  <text x="20" y="38" font-size="20" font-weight="600" fill="#e6edf3">A Solana inteira é esta tabela</text>
+
+  <!-- header -->
+  <rect x="20" y="60" width="860" height="36" rx="6" fill="#21262d"/>
+  <g font-size="13" font-weight="600" fill="#8b949e">
+    <text x="32" y="83">o que é</text>
+    <text x="152" y="83" font-family="Consolas, monospace">address</text>
+    <text x="322" y="83" font-family="Consolas, monospace">lamports</text>
+    <text x="442" y="83" font-family="Consolas, monospace">data</text>
+    <text x="642" y="83" font-family="Consolas, monospace">owner</text>
+    <text x="792" y="83" font-family="Consolas, monospace">executable</text>
+  </g>
+
+  <!-- stripes -->
+  <rect x="20" y="142" width="860" height="46" fill="#1c2128"/>
+  <rect x="20" y="234" width="860" height="46" fill="#1c2128"/>
+
+  <!-- row 1: carteira -->
+  <g font-size="13" fill="#e6edf3">
+    <text x="32" y="124" font-weight="600" fill="#79c0ff">carteira</text>
+    <text x="152" y="124" font-family="Consolas, monospace">7xKX…gAsU (você)</text>
+    <text x="322" y="124">1,5 SOL</text>
+    <text x="442" y="124" fill="#8b949e">vazio (0 bytes)</text>
+    <rect x="638" y="107" width="134" height="24" rx="12" fill="#0d2a4a" stroke="#58a6ff"/>
+    <text x="705" y="124" text-anchor="middle" fill="#79c0ff">System Program</text>
+    <text x="792" y="124" fill="#8b949e">não</text>
+  </g>
+
+  <!-- row 2: system program -->
+  <g font-size="13" fill="#e6edf3">
+    <text x="32" y="170" font-weight="600" fill="#e3b341">programa</text>
+    <text x="152" y="170" font-family="Consolas, monospace">1111…1111</text>
+    <text x="322" y="170" fill="#8b949e">—</text>
+    <text x="442" y="170" fill="#8b949e">só o nome (nativo)</text>
+    <rect x="638" y="153" width="134" height="24" rx="12" fill="#21262d" stroke="#6e7681"/>
+    <text x="705" y="170" text-anchor="middle" fill="#8b949e">Native Loader</text>
+    <text x="792" y="170" fill="#e3b341">sim</text>
+  </g>
+
+  <!-- row 3: token program -->
+  <g font-size="13" fill="#e6edf3">
+    <text x="32" y="216" font-weight="600" fill="#e3b341">programa</text>
+    <text x="152" y="216" font-family="Consolas, monospace">Tokenkeg…Q5DA</text>
+    <text x="322" y="216" fill="#8b949e">≥ mínimo</text>
+    <text x="442" y="216">código compilado</text>
+    <rect x="638" y="199" width="134" height="24" rx="12" fill="#21262d" stroke="#6e7681"/>
+    <text x="705" y="216" text-anchor="middle" fill="#8b949e">um loader</text>
+    <text x="792" y="216" fill="#e3b341">sim</text>
+  </g>
+
+  <!-- row 4: mint -->
+  <g font-size="13" fill="#e6edf3">
+    <text x="32" y="262" font-weight="600" fill="#d2a8ff">token (mint)</text>
+    <text x="152" y="262" font-family="Consolas, monospace">EPjF…Dt1v (USDC)</text>
+    <text x="322" y="262">0,00146 SOL</text>
+    <text x="442" y="262">82 B: supply, decimals…</text>
+    <rect x="638" y="245" width="134" height="24" rx="12" fill="#2a1f4a" stroke="#a371f7"/>
+    <text x="705" y="262" text-anchor="middle" fill="#d2a8ff">Token Program</text>
+    <text x="792" y="262" fill="#8b949e">não</text>
+  </g>
+
+  <!-- row 5: token account -->
+  <g font-size="13" fill="#e6edf3">
+    <text x="32" y="308" font-weight="600" fill="#56d364">saldo de token</text>
+    <text x="152" y="308">conta da Ana</text>
+    <text x="322" y="308">0,00204 SOL</text>
+    <text x="442" y="308">165 B: mint, owner, amount</text>
+    <rect x="638" y="291" width="134" height="24" rx="12" fill="#2a1f4a" stroke="#a371f7"/>
+    <text x="705" y="308" text-anchor="middle" fill="#d2a8ff">Token Program</text>
+    <text x="792" y="308" fill="#8b949e">não</text>
+  </g>
+
+  <line x1="20" y1="326" x2="880" y2="326" stroke="#30363d"/>
+  <text x="20" y="356" font-size="13" fill="#8b949e">Carteira, programa, token e saldo de token são linhas da mesma tabela. Muda só o owner e o que tem em data.</text>
+</svg>

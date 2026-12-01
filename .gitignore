@@ -1,0 +1,16 @@
+# Carteiras e chaves: NUNCA no Git
+id.json
+carteira-*.json
+*keypair*.json
+
+# Rede local (solana-test-validator)
+test-ledger/
+
+# Projetos Node/Rust das fases seguintes
+node_modules/
+target/
+.env
+
+# Editor / Obsidian
+.obsidian/
+.vscode/
