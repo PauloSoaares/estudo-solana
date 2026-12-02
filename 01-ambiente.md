@@ -1,4 +1,4 @@
-# Módulo 00 — Ambiente
+# Etapa 1 — Ambiente e primeira transação
 
 **Objetivo:** sair daqui com a CLI da Solana funcionando, duas carteiras na devnet, e ter
 mandado SOL de uma pra outra sabendo o que aconteceu em cada passo.
@@ -114,7 +114,7 @@ Se der "cargo: command not found", é porque falta o Rust. Duas opções:
   source ~/.cargo/env
   cargo install spl-token-cli
   ```
-- ou deixar pra depois — o `spl-token` só entra no módulo 03.
+- ou deixar pra depois — o `spl-token` só entra na etapa 2 (criar o token).
 
 ### Passo 4 — Conferir
 
@@ -182,7 +182,23 @@ solana balance
 
 Se der erro de **rate limit** (acontece muito, a devnet limita), use o site
 https://faucet.solana.com: cole o seu endereço (o do `solana address`, a pública — nunca a
-privada), escolha devnet e peça.
+privada), escolha devnet e peça. O site **exige login com GitHub**.
+
+**Sem GitHub? Use a rede local** (foi o que fizemos no PC 1). Ela é uma Solana inteira
+rodando no seu PC, com airdrop ilimitado:
+
+```bash
+# janela 1 do Ubuntu (deixe aberta, é a rede):
+solana-test-validator
+
+# janela 2 (os seus comandos):
+solana config set --url localhost
+solana airdrop 10
+```
+
+Na rede local, a sua carteira já nasce com 500 milhões de SOL de mentira (o validador dá
+esse saldo pra carteira da CLI quando cria a rede). Nos links do explorer, troque
+`?cluster=devnet` por `?cluster=custom&customUrl=http://localhost:8899`.
 
 ---
 
@@ -205,7 +221,7 @@ solana transfer <ENDERECO_DA_B> 0.5 --allow-unfunded-recipient
 ```
 
 **Por que esse `--allow-unfunded-recipient`?** A carteira B nunca recebeu nada, então ela
-**ainda não existe** na rede (vamos entender isso a fundo no módulo 01). A CLI pede que você
+**ainda não existe** na rede (isso é explicado no `apoio-contas.md`). A CLI pede que você
 confirme que sabe disso, pra evitar mandar dinheiro pra um endereço digitado errado.
 
 O comando devolve uma **assinatura** (signature) — uma string base58 bem comprida. Ela é o
@@ -269,4 +285,4 @@ Responda no seu `notas/00.md` sem olhar este arquivo. Depois me mande.
 **Prática:** mande pra carteira B o valor exato pra ela ficar com **1 SOL**, considerando a
 taxa. Confira no explorer.
 
-Passou? Diga **"módulo 01"** — ou vá direto pro `01-contas.md`, que já está escrito.
+Próximo: **etapa 2, criar o token** (`02-criar-token.md`). Peça "etapa 2".

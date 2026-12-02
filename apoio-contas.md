@@ -1,10 +1,10 @@
-# Módulo 01 — Tudo na Solana é conta
+# Apoio — Tudo na Solana é conta (opcional)
 
 **Objetivo:** entender o modelo de contas tão bem que você consegue desenhar de cabeça e
 dizer quem pode mexer em quê. É a base de tudo: se este módulo ficar claro, tokens viram
 consequência.
 
-**Pré-requisito:** módulo 00 (CLI instalada, carteira com SOL na devnet).
+**Pré-requisito:** etapa 1. **Este arquivo é opcional:** o essencial dele entra na etapa 2. Leia se quiser entender o modelo de contas a fundo.
 
 **Tempo:** 2 sessões.
 
@@ -61,7 +61,7 @@ Vamos campo por campo.
 
 32 bytes. Normalmente é uma **chave pública** (tem uma chave privada correspondente, como
 a sua carteira). Mas existe um tipo especial de endereço que **não tem chave privada
-nenhuma** — a **PDA**. Guarde esse nome; ele volta no módulo 05. Por enquanto: alguns
+nenhuma** — a **PDA**. Guarde esse nome; ele aparece quando a gente falar de ATA, na etapa 2. Por enquanto: alguns
 endereços ninguém consegue assinar, e isso é de propósito.
 
 ### `lamports` — o saldo em SOL
@@ -147,7 +147,7 @@ Compare:
 ![Ethereum/TRON × Solana: onde mora o saldo](img/01-evm-vs-solana.svg)
 
 Por isso **criar um token na Solana não envolve escrever código.** Você só cria uma
-conta nova (a Mint Account) e pede pro Token Program inicializá-la. É o módulo 03.
+conta nova (a Mint Account) e pede pro Token Program inicializá-la. É a etapa 2.
 
 ---
 
@@ -182,13 +182,13 @@ Três coisas importantes:
    você indicar. É caução, como o depósito de um aluguel.
 2. **Conta abaixo do mínimo não pode existir.** A rede recusa a transação que deixaria uma
    conta com saldo entre zero e o mínimo.
-3. **Uma conta com 0 lamports não existe.** É por isso que a carteira B, no módulo 00,
+3. **Uma conta com 0 lamports não existe.** É por isso que a carteira B, na etapa 1,
    "não existia" antes de receber SOL. Na Solana, uma conta passa a existir quando recebe
    o mínimo de lamports, e deixa de existir quando fica com zero.
 
 ![Os dois estados válidos de uma conta](img/01-rent-linha.svg)
 
-Isso explica o que você viu no módulo 00: o `--allow-unfunded-recipient` era a CLI
+Isso explica o que você viu na etapa 1: o `--allow-unfunded-recipient` era a CLI
 avisando "essa conta ainda não existe, você vai criá-la ao mandar SOL".
 
 *Nota histórica:* o nome "rent" vem de quando a rede cobrava aluguel periódico de quem
@@ -246,7 +246,7 @@ bytes. Os saldos de cada pessoa estão em milhões de outras contas de 165 bytes
 Abra no explorer pra ver de forma legível:
 `https://explorer.solana.com/address/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v`
 Ache: **Current Supply**, **Decimals**, **Mint Authority**, **Freeze Authority**. Esses são
-os campos dentro dos 82 bytes. No módulo 04 você decodifica eles na mão.
+os campos dentro dos 82 bytes. Na etapa 2 você vê esses campos no seu próprio token.
 
 ### Exercício 4 — Conferir a fórmula do rent
 
@@ -316,4 +316,4 @@ No `notas/01.md`, sem olhar o módulo. Depois me mande.
 em `https://solscan.io/token/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v`, aba "Holders"). Ache a conta de token USDC dela e diga: qual o
 `owner` da tabela, qual o `owner` dentro do data, e qual o `amount`.
 
-Passou? Diga **"módulo 02"** e eu escrevo o de transações.
+Volte pro caminho principal: **etapa 2, criar o token**.
